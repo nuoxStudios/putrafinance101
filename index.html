@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Putra Finance Interactive Guide</title>
+    <!-- Tailwind CSS for Modern Minimalist Styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Alpine.js for Ultra-lightweight Interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-[#FBFBFD] text-[#1D1D1F] antialiased" x-data="{ activeTab: 'fasa' }">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-[#FBFBFD]/80 backdrop-blur-md border-b border-[#E8E8ED]">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-[#FF3B30] rounded-lg flex items-center justify-center text-white font-bold text-sm">P</div>
+                <span class="font-bold tracking-tight text-lg">PUTRA FINANCE 101 <span class="text-[#8E8E93] font-normal text-sm">// Hub Interaktif Kewangan Geran</span></span>
+            </div>
+            <nav class="flex space-x-1 bg-[#E8E8ED] p-1 rounded-full text-xs font-medium">
+                <button @click="activeTab = 'fasa'" :class="activeTab === 'fasa' ? 'bg-white text-black shadow-sm' : 'text-[#8E8E93] hover:text-black'" class="px-4 py-2 rounded-full transition-all duration-200">1. Aliran & Status</button>
+                <button @click="activeTab = 'bidding'" :class="activeTab === 'bidding' ? 'bg-white text-black shadow-sm' : 'text-[#8E8E93] hover:text-black'" class="px-4 py-2 rounded-full transition-all duration-200">2. Simulator Bidding</button>
+                <button @click="activeTab = 'charging'" :class="activeTab === 'charging' ? 'bg-white text-black shadow-sm' : 'text-[#8E8E93] hover:text-black'" class="px-4 py-2 rounded-full transition-all duration-200">3. Kamus Charging Code</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        
+        <!-- ================= TAB 1: ALIRAN & STATUS ================= -->
+        <section x-show="activeTab === 'fasa'" class="space-y-16">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#FF3B30]">Pengenalan Utama</span>
+                <h1 class="text-4xl font-bold tracking-tight mt-2 mb-6 sm:text-5xl">Anatomi Fasa Perolehan Geran Penyelidikan UPM</h1>
+                <p class="text-[#8E8E93] text-lg leading-relaxed">Sistem Putra Finance dikawal ketat oleh status dokumen. Setiap tindakan anda menentukan ke mana permohonan PR dihantar. Jangan langgar fasa jika tidak mahu proses dokumen menjadi lewat.</p>
+            </div>
+
+            <!-- ASYMMETRICAL GRID FOR LALUAN 1 & LALUAN 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- LALUAN 1: SOLE DISTRIBUTOR (BLOCK SIZE: 5 COLS) -->
+                <div class="lg:col-span-5 bg-white border border-[#E8E8ED] rounded-2xl p-8 space-y-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 bg-green-50 text-green-600 rounded-full text-xs font-semibold tracking-wide">LALUAN 1</span>
+                        <span class="text-xs text-[#8E8E93]">4 Tahap</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold">Sole Distributor</h3>
+                        <p class="text-xs text-[#8E8E93] mt-1">Hanya kes ejen tunggal / pengilang asal berbukti.</p>
+                    </div>
+                    
+                    <!-- FLOW LINE ART -->
+                    <div class="relative pl-6 border-l-2 border-[#E8E8ED] space-y-6 text-sm">
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-[#FF3B30] border-4 border-white shadow-sm"></div>
+                            <h4 class="font-bold text-xs text-[#FF3B30]">1. ON HOLD</h4>
+                            <p class="text-xs text-[#8E8E93] mt-0.5">Kunci 1 nama vendor dari awal & klik <code class="bg-[#F5F5F7] px-1 text-black rounded">Choose Vendor</code> terus. Wajib upload Surat Pengesahan Sole Dist.</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-amber-400 border-4 border-white shadow-sm"></div>
+                            <h4 class="font-bold text-xs text-amber-500">2. PENDING APPROVAL</h4>
+                            <p class="text-xs text-[#8E8E93] mt-0.5">Sistem hantar ke Penyemak, Pengesah & Pelulus untuk saringan internal PTJ.</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-green-500 border-4 border-white shadow-sm"></div>
+                            <h4 class="font-bold text-xs text-green-600">3. OPEN</h4>
+                            <p class="text-xs text-[#8E8E93] mt-0.5">Lulus internal! Sistem skip fasa bidding. Bersedia ditarik oleh Pejabat Bursar.</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></div>
+                            <h4 class="font-bold text-xs text-blue-600">4. RELEASED</h4>
+                            <p class="text-xs text-[#8E8E93] mt-0.5">PO auto-generate! Softcopy pdf terus terbang ke emel vendor & pemohon.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LALUAN 2: BIDDING (BLOCK SIZE: 7 COLS) -->
+                <div class="lg:col-span-7 bg-white border border-[#E8E8ED] rounded-2xl p-8 space-y-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 bg-red-50 text-[#FF3B30] rounded-full text-xs font-semibold tracking-wide">LALUAN 2 (CRITICAL)</span>
+                        <span class="text-xs text-[#8E8E93]">5 Tahap</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold">Bidding (Sebutharga Terbuka)</h3>
+                        <p class="text-xs text-[#8E8E93] mt-1">Wajib minimum 3 vendor untuk persaingan harga yang telus.</p>
+                    </div>
+
+                    <!-- FLOW LINE ART -->
+                    <div class="relative pl-6 border-l-2 border-[#E8E8ED] space-y-5 text-sm">
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-[#FF3B30] border-4 border-white shadow-sm"></div>
+                            <h4 class="font-bold text-xs text-[#FF3B30]">1. ON HOLD // Setup Spesifikasi & Calon</h4>
+                            <p class="text-xs text-[#8E8E93] mt-0.5">Letak harga anggaran & senarai min. 3 vendor. Pemohon wajib menyemak baki peruntukan geran sendiri di fasa ini. <span class="text-red-500 font-semibold">Dilarang klik Choose Vendor di sini!</span></p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-amber-400 border-4 border-white shadow-sm"></div>
+                            <h4 class="font-bold text-xs text-amber-500">2. PENDING APPROVAL // Semakan Dokumen & Requisition</h4>
+                            <p class="text-xs text-[#8E8E93] mt-0.5">Botak & Bos hanya membuat semakan dokumen lengkap dan memastikan maklumat requisition diisi dengan betul.</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-orange-400 border-4 border-white shadow-sm"></div>
+                            <h4 class="font-bold text-xs text-orange-500">3. PENDING BIDDING // Battle Arena Sistem</h4>
+                            <p class="text-xs text-[#8E8E93] mt-0.5">Klik Send Request ➡️ Pembekal hantar penawaran harga ➡️ Isi Vendor Response ➡️ Klik View Bidding ➡️ Pilih Winner Lowest Price!</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-green-500 border-4 border-white shadow-sm"></div>
+                            <h4 class="font-bold text-xs text-green-600">4. OPEN // Kelulusan Bidding Berjaya</h4>
+                            <p class="text-xs text-[#8E8E93] mt-0.5">Selesai Complete Bidding, status bertukar Open untuk tindakan Pejabat Bursar.</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></div>
+                            <h4 class="font-bold text-xs text-blue-600">5. RELEASED // PO Softcopy Dispatch</h4>
+                            <p class="text-xs text-[#8E8E93] mt-0.5">Sistem dispatch PDF ke emel pembekal & pemohon secara automatik.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: SIMULATOR BIDDING ================= -->
+        <section x-show="activeTab === 'bidding'" x-data="{ step: 1, chosenWinner: false, responseUpdated: false }" class="space-y-8">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#FF3B30]">Modul Latihan Praktikal</span>
+                <h2 class="text-3xl font-bold tracking-tight mt-2">Simulator Interaktif: Kes Bidding Perisian NVivo</h2>
+                <p class="text-[#8E8E93] text-sm mt-1">Gunakan data Requisition No: <span class="font-semibold text-black">S26314001R00220</span> untuk faham macam mana flow berjalan.</p>
+            </div>
+
+            <!-- SIMULATOR CONTAINER -->
+            <div class="bg-white border border-[#E8E8ED] rounded-2xl p-8 shadow-sm max-w-4xl mx-auto">
+                
+                <!-- PROGRESS BAR SYSTEM -->
+                <div class="flex items-center justify-between border-b border-[#E8E8ED] pb-6 mb-8 text-xs font-medium text-[#8E8E93]">
+                    <span :class="step >= 1 ? 'text-black font-bold' : ''">1. Setup Calon (On Hold)</span>
+                    <span class="text-[#E8E8ED]">➡️</span>
+                    <span :class="step >= 2 ? 'text-black font-bold' : ''">2. Kelulusan (Pending Approval)</span>
+                    <span class="text-[#E8E8ED]">➡️</span>
+                    <span :class="step >= 3 ? 'text-black font-bold' : ''">3. Respon Vendor & Pemilihan</span>
+                </div>
+
+                <!-- STEP 1 SCREEN -->
+                <div x-show="step === 1" class="space-y-6">
+                    <div class="bg-red-50 border border-red-100 text-[#FF3B30] p-4 rounded-xl text-xs space-y-1">
+                        <p class="font-bold">🚨 DOSA WARISAN 3 TAHUN LEPAS:</p>
+                        <p>Jangan minta quotation manual dari supplier luar dahulu kemudian terus tekan button "Choose Vendor" masa status On Hold! Itu cara sistem purba.</p>
+                    </div>
+                    <div class="border border-[#E8E8ED] p-4 rounded-xl bg-[#F5F5F7] space-y-3">
+                        <p class="text-xs font-bold text-[#8E8E93]">PUTRA FINANCE UI SIMULATION (FASA AWAL)</p>
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div><span class="text-[#8E8E93]">Branch:</span> <span class="font-bold text-black">S03-14001 (Penyelidikan)</span></div>
+                            <div><span class="text-[#8E8E93]">Status:</span> <span class="px-2 py-0.5 bg-red-100 text-red-700 font-bold rounded">On Hold</span></div>
+                            <div class="col-span-2"><span class="text-[#8E8E93]">Description:</span> <span class="font-bold text-black">Pembelian Perisian Nvirus menganalisa data</span></div>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-[#E8E8ED] text-xs">
+                            <p class="font-bold text-[#8E8E93] mb-2">Tab Bidding (Senarai 3 Calon Pembekal):</p>
+                            <ul class="space-y-1 list-disc list-inside text-black">
+                                <li>STATWORKS (M) SDN BHD</li>
+                                <li>ANTRAPOLATION TECHNOLOGY SDN BHD</li>
+                                <li>AGILENT TECHNOLOGIES SALES (M) SDN BHD</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button @click="step = 2" class="w-full bg-[#1D1D1F] text-white py-3 rounded-xl font-bold text-xs hover:bg-black transition-all">Hantar PR Untuk Semakan Bajet Geran (Remove Hold) ➡️</button>
+                </div>
+
+                <!-- STEP 2 SCREEN -->
+                <div x-show="step === 2" class="space-y-6">
+                    <p class="text-sm text-[#8E8E93]">Sekarang, dokumen PR bertukar status kepada <span class="px-2 py-0.5 bg-amber-100 text-amber-800 font-bold rounded text-xs">Pending Approval</span>. Botak dan Ketua PTJ sedang menyemak kelengkapan dokumen dan memastikan maklumat requisition anda betul...</p>
+                    <div class="p-6 bg-amber-50 rounded-xl border border-amber-100 flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold text-lg">✓</div>
+                        <div class="text-xs">
+                            <p class="font-bold text-amber-900">PR Diluluskan Internal PTJ!</p>
+                            <p class="text-amber-700">Status dokumen bertukar secara automatik menjadi <strong>Pending Bidding</strong>. Pasaran dibuka!</p>
+                        </div>
+                    </div>
+                    <button @click="step = 3" class="w-full bg-[#1D1D1F] text-white py-3 rounded-xl font-bold text-xs hover:bg-black transition-all">Buka Pintu Battle Arena (Klik Send Request ke Vendor) ➡️</button>
+                </div>
+
+                <!-- STEP 3 SCREEN -->
+                <div x-show="step === 3" class="space-y-6">
+                    <p class="text-sm text-[#8E8E93]">Sistem Putra Finance telah emel format sebutharga secara rasmi kepada 3 vendor. Selepas minimum 3 hari, anda menerima tawaran berikut:</p>
+                    
+                    <div class="space-y-3">
+                        <button @click="responseUpdated = true" class="w-full bg-blue-50 text-blue-600 border border-blue-100 py-3 rounded-xl font-bold text-xs hover:bg-blue-100 transition-all">
+                            ⚡ Langkah 1: Klik untuk Kemaskini "Vendor Response" mengikut Tawaran Sebenar
+                        </button>
+                        
+                        <!-- VENDOR RESPONSE TABLE -->
+                        <div x-show="responseUpdated" class="border border-[#E8E8ED] rounded-xl overflow-hidden text-xs">
+                            <table class="w-full text-left">
+                                <thead class="bg-[#F5F5F7] text-[#8E8E93] font-bold">
+                                    <tr>
+                                        <th class="p-3">Nama Vendor</th>
+                                        <th class="p-3">Tawaran Harga (NVivo)</th>
+                                        <th class="p-3">Taktik Pengisian Teks</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y border-[#E8E8ED]">
+                                    <tr class="bg-green-50/50">
+                                        <td class="p-3 font-bold">STATWORKS (M) SDN BHD</td>
+                                        <td class="p-3 text-green-600 font-bold">RM1,188.00 (Paling Murah!)</td>
+                                        <td class="p-3 text-[#8E8E93]">Isi kuantiti 2.00 & Unit Cost terperinci.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">ANTRAPOLATION TECHNOLOGY</td>
+                                        <td class="p-3 text-red-500 font-medium">RM1,450.00</td>
+                                        <td class="p-3 text-[#8E8E93] font-semibold text-red-600">Pekalah! Cukup isi Qty: 1, Unit Cost: RM1,450.00 di talian utama!</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">AGILENT TECHNOLOGIES</td>
+                                        <td class="p-3 text-red-500 font-medium">RM1,800.00</td>
+                                        <td class="p-3 text-[#8E8E93] font-semibold text-red-600">Pekalah! Cukup isi Qty: 1, Unit Cost: RM1,800.00 di talian utama!</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div x-show="responseUpdated" class="space-y-3 pt-4">
+                            <button @click="chosenWinner = true" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold text-xs hover:bg-emerald-700 transition-all">
+                                ⚖️ Langkah 2: Klik "View Bidding" & Pilih Statworks Sebagai Pemenang Sah!
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SUCCESS MODAL POPUP -->
+                    <div x-show="chosenWinner" class="p-6 bg-green-50 border border-green-200 rounded-xl space-y-3">
+                        <p class="text-xs font-bold text-green-800">🎉 SYABAS! ANDA BERJAYA MENGELAK JENAYAH PEROLEHAN!</p>
+                        <p class="text-xs text-green-700">Selepas anda muat naik kesemua bukti sebutharga dan klik <code class="bg-white px-1 rounded text-black font-mono">Complete Bidding</code>, status Requisition auto-melompat ke <span class="bg-green-200 text-green-900 font-bold px-1.5 py-0.5 rounded">Open</span>. Dokumen selamat berlepas ke Bendahari untuk proses cetakan PO tanpa sebarang reject, sekiranya tiada masalah lain.</p>
+                        <button @click="step = 1; chosenWinner = false; responseUpdated = false" class="text-xs text-green-900 underline font-bold">Ulangi Latihan Simulasi</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: KAMUS CHARGING CODE ================= -->
+        <section x-show="activeTab === 'charging'" x-cloak class="space-y-10" x-data="chargingDictionary()">
+            <div class="max-w-4xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#FF3B30]">Agihan Peruntukan S03</span>
+                <h2 class="text-3xl font-bold tracking-tight mt-2 sm:text-4xl">Kamus Interaktif Charging Code</h2>
+                <p class="text-[#8E8E93] text-sm mt-2 leading-relaxed">Mula dengan situasi perolehan anda untuk mengecilkan pilihan, atau cari terus kod dalam direktori rasmi di bawah.</p>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                <div class="xl:col-span-7 bg-[#1D1D1F] text-white rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-start justify-between gap-4 mb-7">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-[#FF6B61]">Pencadang kod</p>
+                            <h3 class="text-2xl font-bold mt-2">Jawab 3 soalan ringkas</h3>
+                        </div>
+                        <span class="text-xs text-white/60 pt-1" x-text="`Langkah ${wizardStep} daripada 3`"></span>
+                    </div>
+
+                    <div class="h-1.5 bg-white/15 rounded-full mb-8 overflow-hidden">
+                        <div class="h-full bg-[#FF3B30] rounded-full transition-all duration-300" :style="`width: ${(wizardStep / 3) * 100}%`"></div>
+                    </div>
+
+                    <div x-show="wizardStep === 1" x-transition>
+                        <p class="text-sm font-semibold mb-4">1. Apakah jenis perolehan?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <template x-for="option in purchaseTypes" :key="option.value">
+                                <button @click="chooseType(option.value)" :class="purchaseType === option.value ? 'bg-white text-black border-white' : 'bg-white/5 text-white border-white/15 hover:bg-white/10'" class="text-left border rounded-2xl p-4 transition-colors">
+                                    <span class="block font-semibold text-sm" x-text="option.label"></span>
+                                    <span class="block text-xs mt-1 opacity-60" x-text="option.hint"></span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div x-show="wizardStep === 2" x-transition x-cloak>
+                        <p class="text-sm font-semibold mb-4">2. Situasi yang paling hampir?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <template x-for="option in contextOptions" :key="option.value">
+                                <button @click="chooseContext(option.value)" :class="context === option.value ? 'bg-white text-black border-white' : 'bg-white/5 text-white border-white/15 hover:bg-white/10'" class="text-left border rounded-2xl p-4 transition-colors">
+                                    <span class="block font-semibold text-sm" x-text="option.label"></span>
+                                    <span class="block text-xs mt-1 opacity-60" x-text="option.hint"></span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div x-show="wizardStep === 3" x-transition x-cloak>
+                        <p class="text-sm font-semibold mb-4">3. Nilai atau bentuk pembelian?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <template x-for="option in amountOptions" :key="option.value">
+                                <button @click="chooseAmount(option.value)" :class="amountBand === option.value ? 'bg-white text-black border-white' : 'bg-white/5 text-white border-white/15 hover:bg-white/10'" class="text-left border rounded-2xl p-4 transition-colors">
+                                    <span class="block font-semibold text-sm" x-text="option.label"></span>
+                                    <span class="block text-xs mt-1 opacity-60" x-text="option.hint"></span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-8 pt-5 border-t border-white/10">
+                        <button x-show="wizardStep > 1" @click="wizardStep--;" class="text-xs text-white/70 hover:text-white">← Kembali</button>
+                        <span x-show="wizardStep === 1"></span>
+                        <button x-show="wizardStep === 3" @click="resetWizard()" class="text-xs text-white/70 hover:text-white">Reset</button>
+                    </div>
+                </div>
+
+                <div class="xl:col-span-5 bg-white border border-[#E8E8ED] rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-[#34C759]">Hasil padanan</p>
+                            <h3 class="text-xl font-bold mt-2" x-text="wizardComplete ? `${wizardMatches.length} calon kod` : 'Belum ada padanan'"></h3>
+                        </div>
+                        <span class="text-2xl" x-text="wizardComplete ? '✓' : '◎'"></span>
+                    </div>
+                    <p x-show="!wizardComplete" class="text-sm text-[#8E8E93] mt-5 leading-relaxed">Lengkapkan wizard untuk melihat kod yang sepadan, sebab pemilihan dan dokumen sokongan.</p>
+                    <div x-show="wizardComplete" x-cloak class="mt-5 space-y-3">
+                        <template x-for="item in wizardMatches" :key="item.code">
+                            <button @click="selectedCode = item.code" :class="selectedCode === item.code ? 'border-black bg-[#F5F5F7]' : 'border-[#E8E8ED] hover:border-black'" class="w-full text-left border rounded-2xl p-4 transition-colors">
+                                <span class="font-mono text-sm font-bold" x-text="item.code"></span>
+                                <span class="block text-sm font-semibold mt-1" x-text="item.item"></span>
+                                <span class="block text-xs text-[#8E8E93] mt-1" x-text="item.reason"></span>
+                            </button>
+                        </template>
+                        <p x-show="wizardMatches.length === 0" class="text-sm text-[#8E8E93]">Tiada padanan tepat. Gunakan direktori di bawah atau semak semula konteks dan nilai.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="selectedWizardItem" x-cloak class="bg-white border border-[#E8E8ED] rounded-3xl p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center rounded-full bg-[#F5F5F7] px-3 py-1 font-mono text-xs font-bold" x-text="selectedWizardItem?.code"></span>
+                        <h3 class="text-2xl font-bold mt-3" x-text="selectedWizardItem?.item"></h3>
+                        <p class="text-sm text-[#8E8E93] mt-2" x-text="selectedWizardItem?.reason"></p>
+                    </div>
+                    <span class="inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold" :class="selectedWizardItem?.tone" x-text="selectedWizardItem?.vote"></span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-6 text-sm">
+                    <div class="rounded-2xl bg-[#F7F7F8] p-4"><p class="text-xs uppercase tracking-wider text-[#8E8E93]">Dokumen wajib</p><div class="mt-2 space-y-1.5" x-html="documentMarkup(selectedWizardItem?.docs)"></div></div>
+                    <div class="rounded-2xl bg-[#F7F7F8] p-4"><p class="text-xs uppercase tracking-wider text-[#8E8E93]">Kaedah perolehan</p><div class="mt-2 space-y-1.5" x-html="procurementMarkup(selectedWizardItem?.procurement)"></div></div>
+                    <div class="rounded-2xl bg-[#F7F7F8] p-4"><p class="text-xs uppercase tracking-wider text-[#8E8E93]">Remark / syarat</p><div class="mt-2 space-y-1.5 text-sm leading-relaxed" x-html="conditionMarkup(selectedWizardItem?.remark || 'Tiada remark dinyatakan dalam PDF.')"></div></div>
+                    <div class="rounded-2xl bg-red-50 border border-red-100 p-4 text-red-800"><p class="text-xs uppercase tracking-wider text-red-500">Elak tersalah caj</p><p class="mt-2 text-xs leading-relaxed" x-text="selectedWizardItem?.warning"></p></div>
+                </div>
+            </div>
+
+            <div class="space-y-5">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-[#FF3B30]">Direktori rasmi</p>
+                        <h3 class="text-2xl font-bold mt-2">Semak semua charging code</h3>
+                    </div>
+                    <p class="text-xs text-[#8E8E93]" x-text="`${filteredCodes.length} daripada ${codes.length} rekod`"></p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <input x-model="codeSearch" type="search" placeholder="Cari kod, item atau kata kunci..." class="md:col-span-2 w-full p-4 rounded-2xl border border-[#E8E8ED] bg-white text-sm focus:outline-none focus:border-black transition-all">
+                    <select x-model="voteFilter" class="w-full p-4 rounded-2xl border border-[#E8E8ED] bg-white text-sm focus:outline-none focus:border-black">
+                        <option value="all">Semua kategori vote</option>
+                        <template x-for="vote in votes" :key="vote"><option :value="vote" x-text="vote"></option></template>
+                    </select>
+                </div>
+                <div x-show="filteredCodes.length === 0" x-cloak class="rounded-3xl border border-dashed border-[#D1D1D6] p-10 text-center text-sm text-[#8E8E93]">Tiada kod ditemui. Cuba kata kunci lain seperti <span class="font-semibold text-black">makanan</span>, <span class="font-semibold text-black">subscription</span> atau <span class="font-semibold text-black">A35200</span>.</div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <template x-for="item in filteredCodes" :key="item.code">
+                    <article class="bg-white border border-[#E8E8ED] rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-start justify-between gap-4">
+                            <div><span class="font-mono text-sm font-bold text-[#FF3B30]" x-text="item.code"></span><h4 class="font-bold text-lg mt-2" x-text="item.item"></h4></div>
+                            <span class="text-xs font-semibold rounded-full bg-[#F5F5F7] px-3 py-1 whitespace-nowrap" x-text="item.vote"></span>
+                        </div>
+                        <p class="text-sm text-[#8E8E93] mt-3 leading-relaxed" x-text="item.summary"></p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 text-xs">
+                            <div class="rounded-2xl bg-[#F7F7F8] p-3"><p class="font-semibold text-[#8E8E93] uppercase tracking-wider">Dokumen wajib</p><div class="mt-2 space-y-1.5" x-html="documentMarkup(item.docs)"></div></div>
+                            <div class="rounded-2xl bg-[#F7F7F8] p-3"><p class="font-semibold text-[#8E8E93] uppercase tracking-wider">Kaedah perolehan</p><div class="mt-2 space-y-1.5" x-html="procurementMarkup(item.procurement)"></div></div>
+                            <div class="rounded-2xl bg-amber-50 p-3 text-amber-900"><p class="font-semibold text-amber-600 uppercase tracking-wider">Syarat / amaran</p><div class="mt-2 space-y-1.5 text-xs leading-relaxed" x-html="conditionMarkup(item.remark || item.warning)"></div></div>
+                        </div>
+                    </article>
+                    </template>
+                </div>
+            </div>
+
+            <div class="bg-[#F5F5F7] rounded-3xl p-6 sm:p-8">
+                <p class="text-xs font-bold uppercase tracking-widest text-[#FF3B30]">Kod yang selalu keliru</p>
+                <h3 class="text-2xl font-bold mt-2">Bandingkan sebelum hantar PR</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-white rounded-2xl p-5"><p class="font-mono font-bold text-sm">P27801 ↔ A35200 / A35900</p><p class="text-xs text-[#8E8E93] mt-2 leading-relaxed">P27801 ialah aset bernilai rendah (&lt; RM3000). Bagi A35200 dan A35900, rujuk syarat nilai yang tertera pada kod masing-masing dalam direktori.</p></div>
+                    <div class="bg-white rounded-2xl p-5"><p class="font-mono font-bold text-sm">P27807 ↔ A37800</p><p class="text-xs text-[#8E8E93] mt-2 leading-relaxed">P27807 ialah subscription aplikasi. A37800 ialah perisian; semak syarat nilai dan dokumen yang dinyatakan pada kod tersebut sebelum PR.</p></div>
+                    <div class="bg-white rounded-2xl p-5"><p class="font-mono font-bold text-sm">P21102 ↔ P29199</p><p class="text-xs text-[#8E8E93] mt-2 leading-relaxed">P21102 ialah penginapan tempahan terus. Jika hotel termasuk dalam pakej seminar atau bengkel, semak P29199.</p></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="max-w-7xl mx-auto px-6 py-8 border-t border-[#E8E8ED] text-center text-xs text-[#8E8E93]">
+        <p>© 2026 Pejabat Timbalan Dekan Penyelidikan & Antarabangsa FPSK. Dikembangkan oleh Zero Cost Production.</p>
+    </footer>
+
+    <script>
+        function chargingDictionary() {
+            return {
+                wizardStep: 1,
+                purchaseType: '',
+                context: '',
+                amountBand: '',
+                selectedCode: '',
+                codeSearch: '',
+                voteFilter: 'all',
+                purchaseTypes: [
+                    { value: 'service', label: 'Perkhidmatan', hint: 'Latihan, makanan, penerbitan atau pakej' },
+                    { value: 'supply', label: 'Bekalan', hint: 'Bahan, aset rendah atau subscription' },
+                    { value: 'maintenance', label: 'Penyelenggaraan', hint: 'Alat kelengkapan penyelidikan' },
+                    { value: 'asset', label: 'Aset', hint: 'ICT, penyelidikan, perisian atau sistem' },
+                    { value: 'rental', label: 'Sewaan', hint: 'Sewaan lain-lain' },
+                    { value: 'travel', label: 'Perjalanan & pengangkutan', hint: 'Penginapan tempahan terus' }
+                ],
+                allContexts: [
+                    { type: 'service', value: 'training', label: 'Latihan / kursus / bengkel', hint: 'Termasuk konferens' },
+                    { type: 'service', value: 'food', label: 'Penyediaan makanan', hint: 'Untuk program atau mesyuarat' },
+                    { type: 'service', value: 'translation', label: 'Penterjemahan / penafsiran', hint: 'Perkhidmatan bahasa' },
+                    { type: 'service', value: 'journal', label: 'Penerbitan artikel / jurnal', hint: 'Bayaran penerbitan jurnal' },
+                    { type: 'service', value: 'clinical', label: 'Clinical trial / sample', hint: 'Perkhidmatan lain' },
+                    { type: 'service', value: 'package', label: 'Pakej seminar / bengkel', hint: 'Hotel termasuk dalam pakej' },
+                    { type: 'supply', value: 'materials', label: 'Bahan pakai buang', hint: 'Bahan penyelidikan' },
+                    { type: 'supply', value: 'low-asset', label: 'Aset bernilai rendah', hint: 'Nilai di bawah RM3000' },
+                    { type: 'supply', value: 'subscription', label: 'Subscription aplikasi', hint: 'Langganan perisian / aplikasi' },
+                    { type: 'maintenance', value: 'equipment-maintenance', label: 'Alat kelengkapan penyelidikan', hint: 'Aset UPM' },
+                    { type: 'asset', value: 'ict-high', label: 'Alat kelengkapan ICT', hint: 'Rujuk syarat harga dalam PDF' },
+                    { type: 'asset', value: 'research-high', label: 'Alat kelengkapan penyelidikan', hint: 'Kaedah berubah mengikut nilai' },
+                    { type: 'asset', value: 'software-high', label: 'Perisian', hint: 'Rujuk syarat harga dalam PDF' },
+                    { type: 'asset', value: 'web-high', label: 'Sistem aplikasi / web', hint: 'Rujuk syarat harga dalam PDF' },
+                    { type: 'rental', value: 'rental', label: 'Sewaan lain (alatan)', hint: 'Sewaan alatan atau lain-lain' },
+                    { type: 'rental', value: 'vehicle-rental', label: 'Sewa kenderaan penumpang', hint: 'Kenderaan penumpang' },
+                    { type: 'travel', value: 'lodging-direct', label: 'Penginapan tempahan terus', hint: 'Hotel ditempah secara terus' }
+                ],
+                codes: [
+                    { code: 'P29107', vote: 'Vote 29000', type: 'service', contexts: ['training'], amounts: ['na'], item: 'Latihan, Kursus, Bengkel, Konferens', summary: 'Untuk perkhidmatan latihan, kursus, bengkel atau konferens.', reason: 'Padanan untuk latihan, kursus, bengkel atau konferens.', docs: 'Brochure / Supporting Document\nBorang PK7\nBorang Permohonan / Kebenaran Mengikuti Latihan (BR02)', procurement: 'Sole Distributor / Choose Vendor\n1 Sebutharga\nTax Compliance Certificate (TCC)', remark: 'Dokumen disediakan sebelum Purchase Requisition.', warning: 'Jangan guna untuk penyediaan makanan atau penginapan yang dicaj berasingan.', tone: 'bg-purple-50 text-purple-700' },
+                    { code: 'P29126', vote: 'Vote 29000', type: 'service', contexts: ['food'], amounts: ['na'], item: 'Penyediaan Makanan', summary: 'Untuk penyediaan makanan bagi program atau mesyuarat.', reason: 'Padanan untuk penyediaan makanan.', docs: 'Kertas Kerja Program / Minit Mesyuarat\nBorang PK7', procurement: 'Sole Distributor / Choose Vendor\n1 Sebutharga\nTax Compliance Certificate (TCC)', remark: 'Dokumen disediakan sebelum Purchase Requisition.', warning: 'Jangan pindahkan caj makanan ke P29107 hanya kerana ia berkaitan dengan latihan.', tone: 'bg-purple-50 text-purple-700' },
+                    { code: 'P29128', vote: 'Vote 29000', type: 'service', contexts: ['translation'], amounts: ['na'], item: 'Penterjemahan, Penafsiran', summary: 'Untuk perkhidmatan penterjemahan atau penafsiran.', reason: 'Padanan untuk penterjemahan atau penafsiran.', docs: 'Borang Permohonan Bayaran Penerbitan Jurnal', procurement: 'Sole Distributor / Choose Vendor: 1 Sebutharga + TCC\nAuthorized Dealer / Non-Sole / Bidding: 3 Sebutharga + TCC pemenang bidding', remark: 'Sole/Choose Vendor: dokumen sebelum Purchase Requisition.\nAuthorized/Non-Sole/Bidding: dokumen semasa Pending Bidding.', warning: 'Semak bahawa caj benar-benar untuk penterjemahan atau penafsiran, bukan penerbitan artikel.', tone: 'bg-purple-50 text-purple-700' },
+                    { code: 'P29204', vote: 'Vote 29000', type: 'service', contexts: ['journal'], amounts: ['na'], item: 'Penerbitan Artikel, Jurnal', summary: 'Untuk bayaran penerbitan artikel atau jurnal.', reason: 'Padanan untuk penerbitan artikel atau jurnal.', docs: 'Borang Permohonan Bayaran Penerbitan Jurnal', procurement: 'Sole Distributor / Choose Vendor: 1 Sebutharga + TCC\nAuthorized Dealer / Non-Sole / Bidding: 3 Sebutharga + TCC pemenang bidding', remark: 'Sole/Choose Vendor: dokumen sebelum Purchase Requisition.\nAuthorized/Non-Sole/Bidding: dokumen semasa Pending Bidding.', warning: 'Jangan guna P29128 jika item sebenar ialah yuran penerbitan.', tone: 'bg-purple-50 text-purple-700' },
+                    { code: 'P29199', vote: 'Vote 29000', type: 'service', contexts: ['clinical', 'package'], amounts: ['package', 'na'], item: 'Perkhidmatan Yang Lain, Clinical Trial, Insurance, Analisis Sample, Pakej Seminar / Bengkel', summary: 'Untuk perkhidmatan lain, clinical trial, insurance, analisis sample atau pakej seminar / bengkel.', reason: 'Padanan untuk perkhidmatan lain atau penginapan yang sudah termasuk dalam pakej seminar / bengkel.', docs: 'Pakej seminar / bengkel: Kertas Kerja Program / Minit Mesyuarat\nSelain pakej: tiada dokumen tambahan dinyatakan', procurement: 'Sole Distributor / Choose Vendor: 1 Sebutharga + TCC\nAuthorized Dealer / Non-Sole / Bidding: 3 Sebutharga + TCC pemenang bidding', remark: 'Sole/Choose Vendor: dokumen sebelum Purchase Requisition.\nAuthorized/Non-Sole/Bidding: dokumen semasa Pending Bidding.', warning: 'Jangan guna P21102 apabila penginapan sudah termasuk dalam yuran pakej.', tone: 'bg-purple-50 text-purple-700' },
+                    { code: 'P28908 / P28999', vote: 'Vote 28000', type: 'maintenance', contexts: ['equipment-maintenance'], amounts: ['na'], item: 'Alat Kelengkapan Penyelidikan', summary: 'Untuk penyelenggaraan alat kelengkapan penyelidikan.', reason: 'Padanan untuk alat kelengkapan penyelidikan yang merupakan aset UPM.', docs: 'Borang Penyelenggaraan (BR17)', procurement: 'Sole Distributor / Choose Vendor: 1 Sebutharga + TCC\nAuthorized Dealer / Non-Sole / Bidding: 3 Sebutharga + TCC pemenang bidding', remark: 'Sole/Choose Vendor: dokumen sebelum Purchase Requisition.\nAuthorized/Non-Sole/Bidding: dokumen semasa Pending Bidding.\nMestilah aset UPM.', warning: 'Gunakan hanya bagi aset UPM; jangan kelirukan dengan pembelian aset baharu.', tone: 'bg-slate-100 text-slate-700' },
+                    { code: 'P27799', vote: 'Vote 26000 / 27000', type: 'supply', contexts: ['materials'], amounts: ['na'], item: 'Bahan Pakai Buang', summary: 'Untuk bahan pakai buang.', reason: 'Padanan untuk bahan pakai buang.', docs: 'Tiada dokumen tambahan dinyatakan', procurement: 'Sole Distributor / Choose Vendor: 1 Sebutharga + TCC\nAuthorized Dealer / Non-Sole / Bidding: 3 Sebutharga + TCC pemenang bidding', remark: 'Sole/Choose Vendor: dokumen sebelum Purchase Requisition.\nAuthorized/Non-Sole/Bidding: dokumen semasa Pending Bidding.', warning: 'Jika item boleh digunakan sebagai aset, semak kategori aset dahulu.', tone: 'bg-blue-50 text-blue-700' },
+                    { code: 'P27801', vote: 'Vote 26000 / 27000', type: 'supply', contexts: ['low-asset'], amounts: ['below'], item: 'Aset Bernilai Rendah', summary: 'Untuk aset bernilai rendah di bawah RM3000 seunit.', reason: 'Padanan untuk aset bernilai rendah dengan nilai di bawah RM3000 seunit.', docs: 'Aset penyelidikan: Borang Pembelian Aset Penyelidikan (BR45)\nAset ICT: BR45 + Borang Permohonan Kelulusan Perolehan ICT (BR05)', procurement: 'Authorized Dealer / Non-Sole / Bidding\n3 Sebutharga\nTax Compliance Certificate (TCC) pemenang bidding', remark: 'Dokumen disediakan sebelum Purchase Requisition.\nHarga < RM3000/unit.', warning: 'Jangan guna untuk aset bernilai RM3000 atau lebih.', tone: 'bg-blue-50 text-blue-700' },
+                    { code: 'P27807', vote: 'Vote 26000 / 27000', type: 'supply', contexts: ['subscription'], amounts: ['subscription'], item: 'Subscription Aplikasi', summary: 'Untuk subscription aplikasi.', reason: 'Padanan untuk subscription aplikasi.', docs: 'Borang Permohonan Kelulusan Perolehan ICT (BR05)', procurement: 'Authorized Dealer / Non-Sole / Bidding\n3 Sebutharga\nTax Compliance Certificate (TCC) pemenang bidding', remark: 'Dokumen disediakan sebelum Purchase Requisition.', warning: 'Bezakan subscription aplikasi daripada pembelian perisian atau sistem aset.', tone: 'bg-blue-50 text-blue-700' },
+                    { code: 'P24999', vote: 'Vote 24000', type: 'rental', contexts: ['rental'], amounts: ['na'], item: 'Sewaan Lain (Alatan)', summary: 'Untuk sewaan lain seperti alatan.', reason: 'Padanan untuk sewaan lain.', docs: 'Tiada dokumen tambahan dinyatakan', procurement: 'Sole Distributor / Choose Vendor: 1 Sebutharga + TCC\nAuthorized Dealer / Non-Sole / Bidding: 3 Sebutharga + TCC pemenang bidding', remark: 'Sole/Choose Vendor: dokumen sebelum Purchase Requisition.\nAuthorized/Non-Sole/Bidding: dokumen semasa Pending Bidding.', warning: 'Pastikan item bukan penginapan tempahan terus atau sebahagian daripada pakej seminar.', tone: 'bg-orange-50 text-orange-700' },
+                    { code: 'P24301', vote: 'Vote 24000', type: 'rental', contexts: ['vehicle-rental'], amounts: ['na'], item: 'Sewa Kenderaan Penumpang', summary: 'Untuk sewaan kenderaan penumpang.', reason: 'Padanan untuk sewaan kenderaan penumpang.', docs: 'Tiada dokumen tambahan dinyatakan', procurement: 'Sole Distributor / Choose Vendor: 1 Sebutharga + TCC\nAuthorized Dealer / Non-Sole / Bidding: 3 Sebutharga + TCC pemenang bidding', remark: 'Sole/Choose Vendor: dokumen sebelum Purchase Requisition.\nAuthorized/Non-Sole/Bidding: dokumen semasa Pending Bidding.', warning: 'Gunakan P24999 untuk sewaan alatan atau sewaan lain, bukan kenderaan penumpang.', tone: 'bg-orange-50 text-orange-700' },
+                    { code: 'P21102', vote: 'Vote 21000', type: 'travel', contexts: ['lodging-direct'], amounts: ['direct'], item: 'Penginapan (Tempahan Terus)', summary: 'Untuk penginapan melalui tempahan terus.', reason: 'Padanan untuk penginapan tempahan terus.', docs: 'Tiada dokumen tambahan dinyatakan', procurement: 'Authorized Dealer / Non-Sole / Bidding\n3 Sebutharga\nTax Compliance Certificate (TCC) pemenang bidding', remark: 'Dokumen disediakan semasa Pending Bidding.', warning: 'Jangan guna jika hotel dimasukkan sekali dalam yuran pakej seminar / bengkel; semak P29199.', tone: 'bg-amber-50 text-amber-700' },
+                    { code: 'A35200', vote: 'Vote 35000', type: 'asset', contexts: ['ict-high'], amounts: ['above'], item: 'Alat Kelengkapan ICT', summary: 'Untuk alat kelengkapan ICT bernilai melebihi RM3000 seunit.', reason: 'Padanan untuk alat kelengkapan ICT bernilai melebihi RM3000 seunit.', docs: 'Borang Pembelian Aset Penyelidikan (BR45)\nBorang Permohonan Kelulusan Perolehan ICT (BR05)', procurement: 'Authorized Dealer / Non-Sole / Bidding\n3 Sebutharga\nTax Compliance Certificate (TCC) pemenang bidding', remark: 'Dokumen disediakan sebelum Purchase Requisition.\nHarga > RM3000/unit.', warning: 'Syarat harga yang ditetapkan adalah merujuk kepada SENARAI PENGKELASAN ASET UNIVERSITI PUTRA MALAYSIA. Bagi Aset Bernilai Rendah < RM3000/unit perlu dicaj kepada P27801.', tone: 'bg-emerald-50 text-emerald-700' },
+                    { code: 'A35900', vote: 'Vote 35000', type: 'asset', contexts: ['research-high'], amounts: ['above'], item: 'Alat Kelengkapan Penyelidikan', summary: 'Untuk alat kelengkapan penyelidikan bernilai melebihi RM3000 seunit.', reason: 'Padanan untuk alat kelengkapan penyelidikan bernilai melebihi RM3000 seunit.', docs: 'Borang Pembelian Aset Penyelidikan (BR45)', procurement: 'Sole Distributor / Choose Vendor\n1 Sebutharga\nTax Compliance Certificate (TCC)\nAuthorized Dealer / Non-Sole / Bidding\n3 Sebutharga\nTax Compliance Certificate (TCC) pemenang bidding', remark: 'Dokumen disediakan sebelum Purchase Requisition.\nHarga > RM3000/unit.', warning: 'Syarat harga yang ditetapkan adalah merujuk kepada SENARAI PENGKELASAN ASET UNIVERSITI PUTRA MALAYSIA. Bagi Aset Bernilai Rendah < RM3000/unit perlu dicaj kepada P27801.', tone: 'bg-emerald-50 text-emerald-700' },
+                    { code: 'A37800', vote: 'Vote 35000', type: 'asset', contexts: ['software-high'], amounts: ['above'], item: 'Perisian', summary: 'Untuk perisian bernilai melebihi RM3000 seunit.', reason: 'Padanan untuk perisian bernilai melebihi RM3000 seunit.', docs: 'Borang Pembelian Aset Penyelidikan (BR45)\nBorang Permohonan Kelulusan Perolehan ICT (BR05)', procurement: 'Authorized Dealer / Non-Sole / Bidding\n3 Sebutharga\nTax Compliance Certificate (TCC) pemenang bidding', remark: 'Dokumen disediakan sebelum Purchase Requisition.\nHarga > RM3000/unit.', warning: 'Syarat harga yang ditetapkan adalah merujuk kepada SENARAI PENGKELASAN ASET UNIVERSITI PUTRA MALAYSIA. Bagi Aset Bernilai Rendah < RM3000/unit perlu dicaj kepada P27801.', tone: 'bg-emerald-50 text-emerald-700' },
+                    { code: 'A37900', vote: 'Vote 35000', type: 'asset', contexts: ['web-high'], amounts: ['above'], item: 'Sistem Aplikasi', summary: 'Untuk sistem aplikasi bernilai melebihi RM3000 seunit.', reason: 'Padanan untuk sistem aplikasi bernilai melebihi RM3000 seunit.', docs: 'Borang Pembelian Aset Penyelidikan (BR45)\nBorang Permohonan Kelulusan Perolehan ICT (BR05)', procurement: 'Authorized Dealer / Non-Sole / Bidding\n3 Sebutharga\nTax Compliance Certificate (TCC) pemenang bidding', remark: 'Dokumen disediakan sebelum Purchase Requisition.\nHarga > RM3000/unit.', warning: 'Syarat harga yang ditetapkan adalah merujuk kepada SENARAI PENGKELASAN ASET UNIVERSITI PUTRA MALAYSIA. Bagi Aset Bernilai Rendah < RM3000/unit perlu dicaj kepada P27801.', tone: 'bg-emerald-50 text-emerald-700' }
+                ],
+                get contextOptions() {
+                    return this.allContexts.filter(option => option.type === this.purchaseType);
+                },
+                get amountOptions() {
+                    if (['low-asset'].includes(this.context)) return [{ value: 'below', label: '< RM3000', hint: 'Aset bernilai rendah' }];
+                    if (['ict-high', 'research-high', 'software-high', 'web-high'].includes(this.context)) return [{ value: 'above', label: '> RM3000/unit', hint: 'Aset Vote 35000' }];
+                    if (this.context === 'subscription') return [{ value: 'subscription', label: 'Subscription', hint: 'Langganan aplikasi' }];
+                    if (this.context === 'lodging-direct') return [{ value: 'direct', label: 'Tempahan terus', hint: 'Hotel ditempah secara terus' }];
+                    if (this.context === 'package') return [{ value: 'package', label: 'Termasuk dalam pakej', hint: 'Seminar / bengkel' }];
+                    return [{ value: 'na', label: 'Tidak berkenaan', hint: 'Tiada ambang nilai khusus' }];
+                },
+                get wizardComplete() { return Boolean(this.purchaseType && this.context && this.amountBand); },
+                get wizardMatches() {
+                    if (!this.wizardComplete) return [];
+                    return this.codes.filter(item => item.type === this.purchaseType && item.contexts.includes(this.context) && item.amounts.includes(this.amountBand));
+                },
+                get selectedWizardItem() { return this.codes.find(item => item.code === this.selectedCode) || null; },
+                get votes() { return [...new Set(this.codes.map(item => item.vote))]; },
+                get filteredCodes() {
+                    const query = this.codeSearch.trim().toLowerCase();
+                    return this.codes.filter(item => {
+                        const searchable = `${item.code} ${item.item} ${item.summary} ${item.vote} ${item.contexts.join(' ')}`.toLowerCase();
+                        return (!query || searchable.includes(query)) && (this.voteFilter === 'all' || item.vote === this.voteFilter);
+                    });
+                },
+                procurementMarkup(value) {
+                    if (!value) return '';
+                    const methods = ['Sole Distributor / Choose Vendor', 'Authorized Dealer / Non-Sole / Bidding'];
+                    const lines = value.split('\n').flatMap(line => {
+                        const method = methods.find(label => line.startsWith(`${label}: `));
+                        return method ? [method, line.slice(method.length + 2)] : [line];
+                    });
+                    return lines.map(line => {
+                        const escaped = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        return methods.includes(line)
+                            ? `<p class="font-bold text-xs leading-snug text-[#1D1D1F]">${escaped}</p>`
+                            : `<p class="flex gap-1.5 text-[10px] leading-snug text-[#3A3A3C]"><span aria-hidden="true">•</span><span>${escaped}</span></p>`;
+                    }).join('');
+                },
+                documentMarkup(value) {
+                    if (!value) return '';
+                    return value.split('\n').map(line => {
+                        const escaped = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        return `<p class="flex gap-1.5 text-[10px] leading-snug text-[#3A3A3C]"><span aria-hidden="true">•</span><span>${escaped}</span></p>`;
+                    }).join('');
+                },
+                conditionMarkup(value) {
+                    if (!value) return '';
+                    const labels = ['Sole/Choose Vendor', 'Authorized/Non-Sole/Bidding'];
+                    return value.split('\n').map(line => {
+                        const label = labels.find(item => line.startsWith(`${item}:`));
+                        const escaped = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        if (!label) return `<p>${escaped}</p>`;
+                        const remainder = escaped.slice(label.length);
+                        return `<p><strong class="font-bold">${label}</strong>${remainder}</p>`;
+                    }).join('');
+                },
+                chooseType(value) { this.purchaseType = value; this.context = ''; this.amountBand = ''; this.selectedCode = ''; this.wizardStep = 2; },
+                chooseContext(value) { this.context = value; this.amountBand = ''; this.selectedCode = ''; this.wizardStep = 3; },
+                chooseAmount(value) { this.amountBand = value; this.selectedCode = this.codes.find(item => item.type === this.purchaseType && item.contexts.includes(this.context) && item.amounts.includes(value))?.code || ''; },
+                resetWizard() { this.wizardStep = 1; this.purchaseType = ''; this.context = ''; this.amountBand = ''; this.selectedCode = ''; }
+            };
+        }
+    </script>
+
+</body>
+</html>
